@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document Q&A</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 720px;
+      margin: 40px auto;
+      padding: 0 16px;
+      background: #f7f8fa;
+      color: #1f2937;
+    }
+    .card {
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+    textarea {
+      width: 100%;
+      height: 90px;
+      padding: 10px;
+      font-size: 15px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      box-sizing: border-box;
+    }
+    button {
+      margin-top: 12px;
+      padding: 10px 20px;
+      font-size: 15px;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:disabled {
+      background: #93c5fd;
+      cursor: not-allowed;
+    }
+    .box {
+      margin-top: 20px;
+      padding: 14px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      display: none;
+      white-space: pre-wrap;
+    }
+    .error {
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+    .sources {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #334155;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Ask Your Document</h2>
+    <textarea id="questionInput" placeholder="Type your question here..."></textarea>
+    <br />
+    <button id="askBtn" onclick="submitQuestion()">Ask</button>
+
+    <div id="resultBox" class="box"></div>
+    <div id="sourcesBox" class="sources"></div>
+  </div>
+
+  <script>
+    async function submitQuestion() {
+      const input = document.getElementById("questionInput");
+      const btn = document.getElementById("askBtn");
+      const resultBox = document.getElementById("resultBox");
+      const sourcesBox = document.getElementById("sourcesBox");
+
+      const question = input.value.trim();
+      resultBox.style.display = "block";
+      resultBox.classList.remove("error");
+      sourcesBox.textContent = "";
+
+      if (!question) {
+        resultBox.classList.add("error");
+        resultBox.textContent = "Please enter a question before clicking Ask.";
+        return;
+      }
+
+      btn.disabled = true;
+      resultBox.textContent = "Thinking...";
+
+      try {
+        const res = await fetch("/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question })
+        });
+        const data = await res.json();
+
+        if (!res.ok || data.status === "error") {
+          resultBox.classList.add("error");
+          resultBox.textContent = data.error || "Something went wrong.";
+          return;
+        }
+
+        resultBox.textContent = data.answer;
+
+        if (Array.isArray(data.sources) && data.sources.length > 0) {
+          const list = data.sources.map(s => `${s.file} (page ${s.page})`).join(" | ");
+          sourcesBox.textContent = "Sources: " + list;
+        }
+      } catch (err) {
+        resultBox.classList.add("error");
+        resultBox.textContent = "Network error: could not reach the server.";
+      } finally {
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>
