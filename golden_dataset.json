@@ -1,0 +1,25 @@
+[
+  {"id": 1, "category": "direct", "question": "What does git init do in a directory?", "expected_answer": "Initializes a new Git repository.", "expected_page": 1},
+  {"id": 2, "category": "direct", "question": "How do you check modified and untracked files in the working tree?", "expected_answer": "Use git status.", "expected_page": 1},
+  {"id": 3, "category": "direct", "question": "Which command stages changes for the next commit?", "expected_answer": "Use git add.", "expected_page": 1},
+  {"id": 4, "category": "direct", "question": "What command records staged changes to the repository history?", "expected_answer": "Use git commit.", "expected_page": 2},
+  {"id": 5, "category": "direct", "question": "How do you list or create branches in Git?", "expected_answer": "Use git branch.", "expected_page": 2},
+  {"id": 6, "category": "direct", "question": "What does git log display?", "expected_answer": "Commit history.", "expected_page": 2},
+  {"id": 7, "category": "direct", "question": "How do you temporarily store uncommitted changes?", "expected_answer": "Use git stash.", "expected_page": 3},
+  {"id": 8, "category": "direct", "question": "What does git diff show by default?", "expected_answer": "Differences between working tree and index/commit.", "expected_page": 3},
+
+  {"id": 9, "category": "multi_hop", "question": "How do changes move from editing a file locally to becoming a saved commit?", "expected_answer": "Edit in working tree, stage with git add, then commit with git commit.", "expected_page": 1},
+  {"id": 10, "category": "multi_hop", "question": "How does branching relate to merging changes back into a main branch?", "expected_answer": "Work on a branch then integrate commits using git merge.", "expected_page": 2},
+  {"id": 11, "category": "multi_hop", "question": "When switching branches with uncommitted edits, how can stash help?", "expected_answer": "Stash local changes before switching, then reapply them later.", "expected_page": 3},
+  {"id": 12, "category": "multi_hop", "question": "How can you undo a published commit safely versus resetting local history?", "expected_answer": "Use git revert for shared history and git reset with caution.", "expected_page": 3},
+
+  {"id": 13, "category": "ambiguous", "question": "Why might combining two branches run into trouble?", "expected_answer": "Merge conflicts when the same lines changed differently.", "expected_page": 2},
+  {"id": 14, "category": "ambiguous", "question": "What happens if I rewrite history on commits teammates already pulled?", "expected_answer": "Causes history divergence and confusion for collaborators.", "expected_page": 3},
+  {"id": 15, "category": "ambiguous", "question": "How do I see what is currently staged before making a snapshot?", "expected_answer": "Check git status or git diff --staged.", "expected_page": 1},
+  {"id": 16, "category": "ambiguous", "question": "When should I pick rebase over merge?", "expected_answer": "When keeping a linear commit history on local branches.", "expected_page": 2},
+
+  {"id": 17, "category": "unanswerable", "question": "What is the enterprise pricing tier for Git support?", "expected_answer": "NOT_FOUND", "expected_page": null},
+  {"id": 18, "category": "unanswerable", "question": "Which cloud region hosts Git internal servers by default?", "expected_answer": "NOT_FOUND", "expected_page": null},
+  {"id": 19, "category": "unanswerable", "question": "How do I reset my password on the company HR portal?", "expected_answer": "NOT_FOUND", "expected_page": null},
+  {"id": 20, "category": "unanswerable", "question": "What is the SLA response time for billing invoices?", "expected_answer": "NOT_FOUND", "expected_page": null}
+]
