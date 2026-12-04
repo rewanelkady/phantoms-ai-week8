@@ -1,0 +1,25 @@
+[
+  {"id": 1, "category": "direct", "question": "What is the primary goal of this document?", "expected_answer": "Replace with exact answer from document.", "expected_page": 1, "source_file": "document.pdf"},
+  {"id": 2, "category": "direct", "question": "What core system or architecture is introduced first?", "expected_answer": "Replace with exact answer from document.", "expected_page": 1, "source_file": "document.pdf"},
+  {"id": 3, "category": "direct", "question": "Which main components are listed in the overview?", "expected_answer": "Replace with exact answer from document.", "expected_page": 2, "source_file": "document.pdf"},
+  {"id": 4, "category": "direct", "question": "How is data stored or indexed according to the text?", "expected_answer": "Replace with exact answer from document.", "expected_page": 2, "source_file": "document.pdf"},
+  {"id": 5, "category": "direct", "question": "What is the first step in the described workflow?", "expected_answer": "Replace with exact answer from document.", "expected_page": 3, "source_file": "document.pdf"},
+  {"id": 6, "category": "direct", "question": "What constraint or rule is explicitly stated for inputs?", "expected_answer": "Replace with exact answer from document.", "expected_page": 3, "source_file": "document.pdf"},
+  {"id": 7, "category": "direct", "question": "What metric or threshold is mentioned in the document?", "expected_answer": "Replace with exact answer from document.", "expected_page": 4, "source_file": "document.pdf"},
+  {"id": 8, "category": "direct", "question": "What final recommendation or conclusion is stated?", "expected_answer": "Replace with exact answer from document.", "expected_page": 5, "source_file": "document.pdf"},
+
+  {"id": 9, "category": "multi_hop", "question": "How do the early setup steps connect to the later evaluation or output stage?", "expected_answer": "Replace with combined answer across multiple sections/pages.", "expected_page": 2, "source_file": "document.pdf"},
+  {"id": 10, "category": "multi_hop", "question": "Which trade-offs appear when combining the main components mentioned across different parts?", "expected_answer": "Replace with synthesized answer from multiple parts.", "expected_page": 3, "source_file": "document.pdf"},
+  {"id": 11, "category": "multi_hop", "question": "How do the constraints in one section affect the workflow described later?", "expected_answer": "Replace with linked details across sections.", "expected_page": 4, "source_file": "document.pdf"},
+  {"id": 12, "category": "multi_hop", "question": "What sequence of actions leads from raw input to the final result?", "expected_answer": "Replace with multi-step end-to-end summary.", "expected_page": 4, "source_file": "document.pdf"},
+
+  {"id": 13, "category": "ambiguous", "question": "Why does this approach struggle when scale or detail increases?", "expected_answer": "Replace with relevant limitations/challenges from the text.", "expected_page": 3, "source_file": "document.pdf"},
+  {"id": 14, "category": "ambiguous", "question": "What happens if things are kept minimal vs. expanded?", "expected_answer": "Replace with relevant comparison/trade-off from the text.", "expected_page": 2, "source_file": "document.pdf"},
+  {"id": 15, "category": "ambiguous", "question": "How can someone tell if the setup is actually working well?", "expected_answer": "Replace with evaluation/verification criteria from the text.", "expected_page": 4, "source_file": "document.pdf"},
+  {"id": 16, "category": "ambiguous", "question": "What is the catch with using the main method described here?", "expected_answer": "Replace with caveats/risks from the text.", "expected_page": 3, "source_file": "document.pdf"},
+
+  {"id": 17, "category": "unanswerable", "question": "What is the exact annual cloud hosting cost in USD for this system?", "expected_answer": "Not found in the document.", "expected_page": null, "source_file": "document.pdf"},
+  {"id": 18, "category": "unanswerable", "question": "Which specific mobile operating system version is required on iOS?", "expected_answer": "Not found in the document.", "expected_page": null, "source_file": "document.pdf"},
+  {"id": 19, "category": "unanswerable", "question": "Who is the legal data protection officer named in the contract?", "expected_answer": "Not found in the document.", "expected_page": null, "source_file": "document.pdf"},
+  {"id": 20, "category": "unanswerable", "question": "What is the exact latency in milliseconds on a 10-terabyte dataset?", "expected_answer": "Not found in the document.", "expected_page": null, "source_file": "document.pdf"}
+]
