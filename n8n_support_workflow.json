@@ -1,0 +1,154 @@
+{
+  "name": "Git Support RAG & Escalation Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ticket",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-ticket",
+      "name": "Ticket Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:5000/ask",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ question: $json.body.question || $json.question || '' }) }}",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "http-ask-rag",
+      "name": "Call RAG API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-answered",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "answered",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "if-status",
+      "name": "Is Answered?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [720, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'answered', answer: $json.answer, sources: $json.sources }) }}",
+        "options": {}
+      },
+      "id": "respond-answered",
+      "name": "Reply With Answer",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [980, 180]
+    },
+    {
+      "parameters": {
+        "jsCode": "const fs = require('fs');\nconst ticket = $('Ticket Webhook').first().json.body || $('Ticket Webhook').first().json;\nconst ragOut = $input.first().json;\nconst entry = {\n  timestamp: new Date().toISOString(),\n  customer_email: ticket.customer_email || 'unknown',\n  question: ticket.question || '',\n  reason: ragOut.status || 'not_found',\n  error: ragOut.error || null\n};\nfs.appendFileSync('escalated_tickets.jsonl', JSON.stringify(entry) + '\\n', 'utf8');\nreturn [{ json: entry }];"
+      },
+      "id": "log-escalation",
+      "name": "Log Human Escalation",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [960, 420]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'escalated', message: 'Your question has been forwarded to a human support agent.' }) }}",
+        "options": {}
+      },
+      "id": "respond-escalated",
+      "name": "Reply Escalated",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1200, 420]
+    }
+  ],
+  "connections": {
+    "Ticket Webhook": {
+      "main": [
+        [
+          {
+            "node": "Call RAG API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call RAG API": {
+      "main": [
+        [
+          {
+            "node": "Is Answered?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Answered?": {
+      "main": [
+        [
+          {
+            "node": "Reply With Answer",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log Human Escalation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Human Escalation": {
+      "main": [
+        [
+          {
+            "node": "Reply Escalated",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
